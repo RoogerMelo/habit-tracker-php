@@ -1,39 +1,17 @@
-{{-- @dd($name, $habits) --}}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {{config('app.name')}}
+    </title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+<body>
+    
+    <h1 class="text-3xl font-bold underline text-red-600">
+    Hello world!
+    </h1>
 
-<h1>
-    Welcome to Our Site
-</h1>
-
-<p>
-    Hello, {{ $name }}! Here are your habits:
-</p>
-
-<ul>
-    @foreach ($habits as $habit)
-        <li>{{ $habit }}</li>
-    @endforeach
-</ul>
-
-{{-- Uma opção --}}
-
-@auth
-
-    <p>Welcome back, {{ auth()->user()->name }}!</p>
-
-@else
-
-    <p>Please log in to see your habits.</p>
-
-@endauth
-
-{{-- Uma opção --}}
-
-@guest
-
-    <p>Welcome, guest! Please register to start tracking your habits.</p>   
-
-@else
-
-    <p>Welcome back, {{ auth()->user()->name }}! You are logged in.</p>
-
-@endguest
+</body>
+</html>
