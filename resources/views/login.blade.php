@@ -2,14 +2,46 @@
 
     <main class="py-10">
 
+    <h1>
 
-    <h1 class="text-3xl font-bold underline text-red-600">
+       <section class="mt-4">
+            
+            <form action="/login" method="POST">
+                @csrf
 
-       faz login
+                 @error('email')
+                    <p class="text-red-500 text-xl mt-1">   
+                    {{ $message }}
+                    </p>
+                @enderror
+
+                <input
+                    type="text"
+                    name="email"
+                    placeholder="seu@email.com"
+                    class="bg-white border-2 p-2"
+                    >
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="**********"
+                    class="bg-white border-2 p-2"
+                    >
+
+
+                <button
+                    type="submit"
+                    class="bg-white border-2 p-2"
+                    >
+                    Entrar
+                </button>
+
+            </form>
+
+       </section>
 
     </h1>
-
-
     </main>
 
     
