@@ -9,10 +9,12 @@ class SiteController extends Controller
         $name = 'Roger Melo';
         $habits = ['Estudar', 'Trabalhar', 'Dormir', 'Comer', 'Treinar'];
 
-        return view('home' , [
-            'name' => $name,
-            'habits' => $habits
-        ]);
+        return view('home', compact('name', 'habits'));
+    }
+
+    public function dashboard()
+    {
+        return view('dashboard');
     }
 }
 
