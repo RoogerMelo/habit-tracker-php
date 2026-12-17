@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\RegisterController;
 
 // SITE
 Route::get('/', [SiteController::class, 'index'])->name('site.index');
@@ -22,3 +23,7 @@ Route::middleware('auth')->group(function () {
     // LOGOUT
     Route::post('/logout', [LoginController::class, 'logout'])->name('auth.logout');
 });
+
+// CADASTRO
+Route::get('/cadastro', [RegisterController::class, 'index'])->name('site.register');
+Route::post('/cadastro', [RegisterController::class, 'store'])->name('auth.register');

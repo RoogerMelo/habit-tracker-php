@@ -1,7 +1,7 @@
 <x-layout>
 
     <main class="py-10">
-        <section class="bg-white max-w-[600px] mx-auto p-10 border-2 mt-4">
+        <section class="bg-white max-w-[600px] mx-auto p-6 border-2 mt-4">
 
             <h1 class="text-3xl font-bold">
                 Faça Login
@@ -14,6 +14,7 @@
 
             <form action="/login" method="POST" class="flex flex-col gap-4 mt-4">
                 @csrf
+
 
                 <div class="flex flex-col gap-2">
 
@@ -54,6 +55,13 @@
                 <button type="submit" class="bg-white border-2 p-2 mt-2">
                     Entrar
                 </button>
+
+                <p class="text-center">
+                    Não tem uma conta?
+                    <a href="{{ route('site.register') }}" class="underline hover:opacity-50 transition">
+                        Registre-se
+                    </a>
+                </p>
 
             </form>
 
